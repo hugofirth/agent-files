@@ -1,0 +1,93 @@
+---
+name: write-adr
+description: >-
+  Create, update, or supersede an Architecture Decision Record (ADR) in
+  docs/adr/ using the Relate markdown-vault naming, canonical YAML frontmatter,
+  and wikilink edge conventions. Use when recording a durable architectural or
+  strategic decision, or superseding an existing ADR.
+---
+
+# Write ADR
+
+Create or supersede an Architecture Decision Record in `docs/adr/` using a plain-markdown, Relate-compatible vault format.
+
+## 1. Check Existing Context First
+
+Before writing a new ADR:
+- Check whether the repository already has its own ADR convention (directory, numbering, frontmatter). If so, follow it. Otherwise, use `docs/adr/`.
+- Search existing ADRs to avoid duplicating or contradicting an existing decision. If `relate` is on `PATH` and `docs/` is a vault, query it via `relate`; otherwise search `docs/adr/` with standard text tools.
+- Pick the next four-digit zero-padded number (`highest existing prefix + 1`, starting at `0001`). Never reuse a number.
+
+## 2. Filename & Canonical Frontmatter
+
+Write one decision per file at `docs/adr/NNNN-short-kebab-slug.md`.
+
+Use the Relate markdown-vault codec's canonical key order so a vault checkpoint never rewrites hand-authored files:
+1. `type: adr` first
+2. Property keys in alphabetical order (omit optional keys when absent)
+3. Relationship keys (`REFERENCES`, `SUPERSEDES`) in alphabetical order, omitted when empty
+
+```markdown
+---
+type: adr
+area: engine
+date: YYYY-MM-DD
+deciders: maintainers
+name: NNNN-short-kebab-slug
+status: proposed
+status_note: in part by [ADR-NNNN](./NNNN-slug.md)
+tags:
+  - storage
+  - wal
+title: The decision in one line
+REFERENCES:
+  - "[[adr/NNNN-slug]]"
+SUPERSEDES:
+  - "[[adr/NNNN-slug]]"
+---
+
+# NNNN: The decision in one line
+
+## Context
+```
+
+### Field Rules
+- **`type`** (required): Always `adr`.
+- **`name`** (required): Exact filename stem (`NNNN-short-kebab-slug`). Must match the filename.
+- **`status`** (required): `proposed`, `accepted`, or `superseded`. Put qualifiers (e.g., partial supersession) in `status_note`.
+- **`title`** (required): Concise one-line summary of the decision.
+- **`tags`** (recommended): Sorted kebab-case topic labels. Prefer tags already used in `docs/adr/` to avoid near-duplicates.
+- **`area`, `date`, `deciders`, `status_note`** (optional): Include only when relevant; if the repo defines an `area` vocabulary, use it.
+- **`REFERENCES` / `SUPERSEDES`** (optional): Quoted full-form wikilinks (`"[[adr/NNNN-slug]]"`), sorted by number and unique. Include only when non-empty.
+- **No duplicated metadata**: Keep status, date, deciders, and edges in frontmatter only — never repeat them in the body.
+
+## 3. Body Structure & Linking
+
+Use this section order:
+1. **`## Context`** — The problem, forces, and constraints motivating the decision.
+2. **`## Decision`** — The architectural choice and its shape.
+3. **`## Alternatives considered`** — Bullet list of real alternatives, each ending with the reason it was rejected.
+4. **`## Consequences`** — Trade-offs, follow-on work, and constraints introduced.
+
+### Linking Rules
+- Cite other ADRs in prose using relative markdown links: `[ADR-NNNN](./NNNN-slug.md)`.
+- Mirror every cited ADR in frontmatter under `REFERENCES:` (or `SUPERSEDES:` if replacing it) as `"[[adr/NNNN-slug]]"`.
+
+### Writing Guidance
+- Record the *why* and architectural shape, not implementation details.
+- Keep out code dumps, config dumps, file:line inventories, and step-by-step build logs.
+- Aim for **≤ 80 lines** (soft ceiling **150 lines**). Cut detail rather than splitting one decision across two ADRs.
+
+## 4. Superseding an Accepted ADR
+
+Treat accepted ADRs as immutable. When a decision changes:
+1. Create a new ADR listing the replaced file under `SUPERSEDES:`.
+2. In the old ADR, update `status: superseded` (and `status_note` if partial) and append a brief `## Later references` section linking to `[ADR-NNNN](./NNNN-slug.md)`.
+
+## 5. Verification
+
+Before finishing, verify:
+- Filename stem matches frontmatter `name:` exactly.
+- Frontmatter keys follow canonical order (`type` → sorted properties → sorted relationships) and YAML parses cleanly.
+- Every `[ADR-NNNN](./NNNN-slug.md)` mention in the body has a matching `"[[adr/NNNN-slug]]"` entry in `REFERENCES:` or `SUPERSEDES:`.
+- No duplicate `NNNN` prefix exists in `docs/adr/`.
