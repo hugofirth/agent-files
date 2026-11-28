@@ -33,6 +33,7 @@ type: adr
 area: engine
 date: YYYY-MM-DD
 deciders: maintainers
+issue: "#123"
 name: NNNN-short-kebab-slug
 status: proposed
 status_note: in part by [ADR-NNNN](./NNNN-slug.md)
@@ -42,6 +43,7 @@ tags:
 title: The decision in one line
 REFERENCES:
   - "[[adr/NNNN-slug]]"
+  - "[[prd/NNNN-slug]]"
 SUPERSEDES:
   - "[[adr/NNNN-slug]]"
 ---
@@ -54,12 +56,12 @@ SUPERSEDES:
 ### Field Rules
 - **`type`** (required): Always `adr`.
 - **`name`** (required): Exact filename stem (`NNNN-short-kebab-slug`). Must match the filename.
-- **`status`** (required): `proposed`, `accepted`, or `superseded`. Put qualifiers (e.g., partial supersession) in `status_note`.
+- **`status`** (required): `proposed`, `accepted`, `rejected`, `implemented`, or `superseded`. Put qualifiers (e.g., partial supersession) in `status_note`.
 - **`title`** (required): Concise one-line summary of the decision.
 - **`tags`** (recommended): Sorted kebab-case topic labels. Prefer tags already used in `docs/adr/` to avoid near-duplicates.
-- **`area`, `date`, `deciders`, `status_note`** (optional): Include only when relevant; if the repo defines an `area` vocabulary, use it.
-- **`REFERENCES` / `SUPERSEDES`** (optional): Quoted full-form wikilinks (`"[[adr/NNNN-slug]]"`), sorted by number and unique. Include only when non-empty.
-- **No duplicated metadata**: Keep status, date, deciders, and edges in frontmatter only — never repeat them in the body.
+- **`area`, `date`, `deciders`, `issue`, `status_note`** (optional): Include only when relevant; if the repo defines an `area` vocabulary, use it.
+- **`REFERENCES` / `SUPERSEDES`** (optional): Quoted full-form wikilinks (`"[[adr/NNNN-slug]]"`, or `"[[prd/NNNN-slug]]"` when tied to a PRD), sorted and unique. Include only when non-empty.
+- **No duplicated metadata**: Keep status, date, deciders, issue link, and edges in frontmatter only — never repeat them in the body.
 
 ## 3. Body Structure & Linking
 
@@ -68,21 +70,23 @@ Use this section order:
 2. **`## Decision`** — The architectural choice and its shape.
 3. **`## Alternatives considered`** — Bullet list of real alternatives, each ending with the reason it was rejected.
 4. **`## Consequences`** — Trade-offs, follow-on work, and constraints introduced.
+5. **`## Rollout / Implementation Notes`** (optional) — Lightweight tactical rollout plan, migration sequencing, or key touchpoints (replaces standalone prose "technical spec" or "blueprint" docs).
 
 ### Linking Rules
-- Cite other ADRs in prose using relative markdown links: `[ADR-NNNN](./NNNN-slug.md)`.
-- Mirror every cited ADR in frontmatter under `REFERENCES:` (or `SUPERSEDES:` if replacing it) as `"[[adr/NNNN-slug]]"`.
+- Cite other ADRs in prose as `[ADR-NNNN](./NNNN-slug.md)` and PRDs as `[PRD-NNNN](../prd/NNNN-slug.md)`.
+- Mirror every cited vault doc in frontmatter under `REFERENCES:` (or `SUPERSEDES:` if replacing an ADR) as `"[[adr/NNNN-slug]]"` or `"[[prd/NNNN-slug]]"`.
 
 ### Writing Guidance
-- Record the *why* and architectural shape, not implementation details.
-- Keep out code dumps, config dumps, file:line inventories, and step-by-step build logs.
-- Aim for **≤ 80 lines** (soft ceiling **150 lines**). Cut detail rather than splitting one decision across two ADRs.
+- Focus on the *why*, architectural trade-offs, and tactical shape.
+- Lightweight rollout/implementation notes are welcome; keep out full code dumps, config dumps, and line-by-line file inventories (put formal interfaces in executable schemas/tests).
+- An ADR may be reviewed in its own PR before implementation or evolve alongside the feature PR.
 
-## 4. Superseding an Accepted ADR
+## 4. Lifecycle Transitions & Superseding
 
-Treat accepted ADRs as immutable. When a decision changes:
-1. Create a new ADR listing the replaced file under `SUPERSEDES:`.
-2. In the old ADR, update `status: superseded` (and `status_note` if partial) and append a brief `## Later references` section linking to `[ADR-NNNN](./NNNN-slug.md)`.
+- **Status transitions**: Update `status:` cleanly as work progresses (`proposed` → `accepted` or `rejected`; `accepted` → `implemented` upon merge). Status-only transitions do not count as rewriting an accepted ADR.
+- **Superseding**: Do not rewrite the decision prose of an accepted/implemented ADR. When a decision changes:
+  1. Create a new ADR listing the replaced file under `SUPERSEDES:`.
+  2. In the old ADR, update `status: superseded` (and `status_note` if partial) and append a brief `## Later references` section linking to `[ADR-NNNN](./NNNN-slug.md)`.
 
 ## 5. Verification
 
