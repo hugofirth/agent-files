@@ -22,3 +22,6 @@ Running `../install.sh` symlinks `AGENTS.md` (to `${CODEX_HOME:-~/.codex}/AGENTS
 - `workshop-an-idea`: Pressure-test an early-stage idea from an elevator pitch (1–2 clarification rounds, optional capable-model research, pros/cons/competitors/stress-tests, success & failure signals) and route into lightweight issues/milestones or an Obsidian / scratch write-up.
 - `write-adr`: Create, update, or supersede an ADR (defaulting to `docs/adr/` with Relate-compatible markdown-vault frontmatter).
 - `write-prd`: Create or update a repo-resident PRD (defaulting to `docs/prd/` with Relate-compatible markdown-vault frontmatter).
+
+## Inactive skills
+Archived skills kept in [`../inactive-skills/`](../inactive-skills/) (e.g., `golang-learning-coach`) are intentionally skipped by `install.sh`. Move one into `skills/` and re-run `../install.sh` to re-enable it.
