@@ -14,13 +14,13 @@ Create or update a Product Requirements Document in `docs/prd/` using a plain-ma
 ## 1. Check Existing Context First
 
 Before writing a new PRD:
-- Check whether the repository already has its own PRD convention. If so, follow it. Otherwise, use `docs/prd/`.
-- Search existing PRDs and ADRs to avoid duplicating or contradicting prior product intent. If `relate` is on `PATH` and `docs/` is a vault, query it via `relate`; otherwise search `docs/` with standard text tools.
-- Pick the next four-digit zero-padded number (`highest existing prefix + 1`, starting at `0001`). Never reuse a number.
+- Check whether the repository already has its own PRD convention (directory, numbering, frontmatter). If so, follow it; the layout in Section 2 applies when no repo convention exists.
+- Search existing PRDs and ADRs to avoid duplicating or contradicting prior product intent. Query titles/metadata first (`relate` if `docs/` is a vault and `relate` is on `PATH`, otherwise a filename/grep scan), and open only the relevant files in full.
+- When using the default layout, pick the next four-digit zero-padded number (`highest existing prefix + 1`, starting at `0001`). Never reuse a number.
 
-## 2. Filename & Canonical Frontmatter
+## 2. Filename & Canonical Frontmatter (Default Layout)
 
-Write one PRD per file at `docs/prd/NNNN-short-kebab-slug.md`.
+When the repository has no existing PRD convention, write one PRD per file at `docs/prd/NNNN-short-kebab-slug.md`.
 
 Use the Relate markdown-vault codec's canonical key order so a vault checkpoint never rewrites hand-authored files:
 1. `type: prd` first
@@ -75,14 +75,16 @@ Use this section order:
 ## 4. Lifecycle & Handoff to Issues
 
 - Start new PRDs with `status: in_progress`.
-- Once the PRD is agreed/merged, derive concrete **Acceptance Criteria** from the Core Requirements and add them to the linked tracking Issue (confirm before mutating remote issues if doing a batch).
+- You may draft concrete **Acceptance Criteria** from the Core Requirements in-session while iterating, but wait until the PRD is **merged** before updating the linked tracking Issue (and confirm before mutating remote issues if doing a batch).
 - When implementation merges, update `status: implemented`. If the initiative is dropped, set `status: abandoned`.
+- If a newer PRD replaces an earlier one, list the replaced file under `SUPERSEDES:` in the new PRD; in the old PRD, set `status: abandoned`, add `"[[prd/NNNN-slug]]"` to `REFERENCES:`, and append a brief `## Later references` section linking `[PRD-NNNN](./NNNN-slug.md)`.
 
 ## 5. Verification
 
-Before finishing, verify:
+Before finishing, verify (applying the vault rules below when using the default layout):
 - Filename stem matches frontmatter `name:` exactly.
 - Frontmatter keys follow canonical order (`type` → sorted properties → sorted relationships) and YAML parses cleanly.
+- Every `[PRD-NNNN](./NNNN-slug.md)` and `[ADR-NNNN](../adr/NNNN-slug.md)` mention in the body has a matching `"[[prd/NNNN-slug]]"` or `"[[adr/NNNN-slug]]"` entry in `REFERENCES:` or `SUPERSEDES:`.
 - Tracking `issue:` is populated when an issue exists.
 - Requirements stay product-focused (no standalone technical design or implementation spec).
 - No duplicate `NNNN` prefix exists in `docs/prd/`.

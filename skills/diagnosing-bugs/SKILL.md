@@ -1,13 +1,17 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+description: >-
+  Feedback-loop-first diagnosis workflow for hard, unclear, or non-obvious bugs
+  and performance regressions. Use when the user asks to diagnose/debug a tricky
+  issue or the root cause isn't immediately obvious — do not use for routine
+  compiler errors, typos, or straightforward fixes.
 ---
 
 # Diagnosing Bugs
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
-When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
+When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and query relevant ADRs by title/area first before opening full documents.
 
 ## Redact
 
@@ -52,7 +56,7 @@ The goal is not a clean repro but a **higher reproduction rate**. Loop the trigg
 
 ### When you genuinely cannot build a loop
 
-Stop and say so explicitly. List what you tried. Ask the user for: (a) access to whatever environment reproduces it, (b) a redacted captured artifact (HAR file, log dump, core dump, screen recording with timestamps), or (c) permission to add temporary production instrumentation. Do **not** proceed to hypothesise without a loop.
+Stop and say so explicitly. List what you tried. Ask the user for: (a) access to whatever environment reproduces it, (b) a redacted captured artifact (HAR file, log dump, core dump, profiler trace, screen recording with timestamps), or (c) permission to add temporary production instrumentation. Do **not** jump to hypothesising without a loop — only proceed to Phase 3 without a runnable loop if the user explicitly confirms one is unavailable and provides targeted evidence (state the lowered confidence and how the fix will be verified).
 
 ### Completion criterion: a tight loop that goes red
 
@@ -113,19 +117,19 @@ Tool preference:
 
 ## Phase 5: Fix + regression test
 
-Write the regression test **before the fix**, but only if there is a **correct seam** for it.
+Write the regression test **before the fix**, if there is a **correct seam** for it.
 
 A correct seam is one where the test exercises the **real bug pattern** as it occurs at the call site. If the only available seam is too shallow (single-caller test when the bug needs multiple callers, unit test that can't replicate the chain that triggered the bug), a regression test there gives false confidence.
 
-**If no correct seam exists, that itself is the finding.** Note it. The codebase architecture is preventing the bug from being locked down. Flag this for the next phase.
-
-If a correct seam exists:
-
-1. Turn the minimised repro into a failing test at that seam.
-2. Watch it fail. If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before you trust it.
-3. Apply the fix.
-4. Watch it pass.
-5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
+1. **If a correct seam exists:**
+   - Turn the minimised repro into a failing test at that seam.
+   - Watch it fail. If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before you trust it.
+2. **If no correct seam exists:**
+   - Note that explicitly as a finding (the codebase architecture prevents locking the bug down cleanly) and flag it for Phase 6.
+3. **Apply the fix.**
+4. **Verify:**
+   - If you wrote a regression test, watch it pass.
+   - Re-run the Phase 1 feedback loop against the original (un-minimised) scenario to confirm the bug is gone (or verify against the user's targeted evidence if no runnable loop existed).
 
 ## Phase 6: Cleanup
 

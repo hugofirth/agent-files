@@ -16,34 +16,24 @@ Build a personal, harness-agnostic repository (`hugofirth/agent-files`) holding:
 - **Note on `skill-creator`:** Antigravity does not ship a dedicated built-in `skill-creator` skill/plugin (it includes `agy-customizations`, `plugin` / `/plugin`, and `/learn`), though standard third-party `skill-creator` skills can be added to `~/.gemini/skills/` or `~/.agents/skills/` if desired.
 
 ### 2. Cross-Harness Wiring
-- **Antigravity:** Reads `AGENTS.md` directly. Can load skills straight from a local checkout without copying via `~/.gemini/config/skills.json`:
-  ```json
-  {
-    "entries": [
-      { "path": "~/Projects/agent-files/skills" }
-    ]
-  }
-  ```
-  (Also scans `~/.agents/skills/` and `~/.gemini/skills/`.)
-- **Codex:** Reads `AGENTS.md` directly and supports `~/.agents/skills/`.
-- **Claude Code:** Versions predating direct `AGENTS.md` support (e.g., 2.1.263 on macOS) can keep `AGENTS.md` as the single source of truth by adding a sibling `CLAUDE.md` containing `@AGENTS.md`.
+`./install.sh` handles cross-harness symlinking (preserving existing files/symlinks with unique timestamped backups and pruning stale links into this repo):
+- **Antigravity / Gemini CLI:** Symlinks `AGENTS.md` to `~/.gemini/GEMINI.md` and each skill to `~/.gemini/config/skills/<name>` (as well as `~/.agents/skills/<name>`). Alternatively, skills can be pointed directly at a checkout via `~/.gemini/config/skills.json` using an absolute path (e.g., `"/Users/<you>/Projects/agent-files/skills"`).
+- **Codex:** Symlinks `AGENTS.md` to `${CODEX_HOME:-~/.codex}/AGENTS.md` and skills to `~/.agents/skills/<name>`.
+- **Claude Code:** Symlinks `AGENTS.md` to `~/.claude/CLAUDE.md` and skills to `~/.claude/skills/<name>`. In per-repo setups where older Claude Code versions predate direct `AGENTS.md` support, a sibling `CLAUDE.md` containing `@AGENTS.md` keeps `AGENTS.md` as the single source of truth.
 - **Skill variants:** When authoring personal variants of existing skills, either uninstall the upstream copy and keep the canonical name, or give the variant a distinct name/prefix and explicitly state in `description` when to prefer it.
 
-### 3. Evolution of Candidate `AGENTS.md`
-The candidate `AGENTS.md` in this repo synthesizes the original draft with reviews from two independent agents. Key refinements incorporated:
-- **Scaled process to the work:** Scoped the upfront interview to substantial or ambiguous features (clarifying intent, constraints, success criteria, and material decisions) while letting straightforward, well-specified tasks proceed on reasonable assumptions.
-- **ADRs:** Focused on *durable* decisions; respects an existing repo's ADR convention before defaulting to numbered `adr/0001-short-title.md` at repo root.
-- **GitHub Issues & Milestones:** Added dependency drafting, per-item approval with an explicit option to approve an itemized batch in one reply (avoiding turn-by-turn fatigue), and keeping drafts in-session when no GitHub repo exists yet.
-- **Testing:** Refined TDD to require observing a test fail *for the expected reason*, replaced "lightly fuzz" with boundary cases and varied/invalid inputs (to avoid unwanted fuzzing frameworks or flaky randomized tests), and scoped unit tests to non-trivial logic.
+### 3. Evolution of `AGENTS.md` & Skills
+`AGENTS.md` synthesizes the original draft with multi-agent reviews and defines the four-artifact documentation model (Issues, PRDs, ADRs, Executable Specs & Contracts):
+- **Scaled process to the work:** Uses `interview-me` for substantial or ambiguous features while letting straightforward, well-specified tasks proceed on reasonable assumptions.
+- **PRDs & ADRs (Relate-compatible defaults):** Respects an existing repo's PRD/ADR conventions before defaulting to numbered markdown-vault files in `docs/prd/0001-short-title.md` (`write-prd`) and `docs/adr/0001-short-title.md` (`write-adr`). Uses per-session `/tmp` vault copies for safe read-only `relate` queries and title-first discovery.
+- **Issues & Milestones:** Acceptance Criteria are derived and added to tracking issues once a PRD merges (can be drafted in-session earlier); larger planning drafts proposed issues, dependencies, and Milestones for per-item or single-reply batch approval before touching the tracker.
+- **Testing:** Refined TDD to require observing a test fail *for the expected reason*, replaced "lightly fuzz" with boundary cases and varied/invalid inputs, and scoped unit tests to non-trivial logic.
 - **Worktrees & Delegation:** Preserved the exact worktree convention (`../${project-directory-name}-worktrees/${branch-name}/`). Added explicit subagent ownership + verification targets and harness-support guards for delegation and model/effort selection.
-- **Docs, Reviews & PRs:** Added official-docs fallback when Context7 isn't available; anchored reviews to issue acceptance criteria + relevant ADRs with concrete defects/divergences; allowed verification details in terse PRs only when they affect what the reviewer should inspect.
+- **Docs, Reviews & PRs:** Added official-docs fallback when Context7 isn't available; anchored reviews to issue acceptance criteria, PRDs, and ADRs with concrete defects/divergences; allowed verification details in terse PRs only when they affect what the reviewer should inspect.
 
-## Next Steps / Open Threads
-1. **Create the first two skills under `skills/`:**
-   - `grilling`: Deeper structured interview workflow for consequential designs, leading into confirmed scope and ADR drafting.
-   - `issue-planning`: Turning an agreed design into an itemized GitHub backlog with dependencies and Milestones via `gh` (with human-in-the-loop approval).
-2. **Keep project-specific workflows in their respective repos** (e.g., Simulacra's worktree + linked PR + independent review workflow belongs with Simulacra, not here).
-3. **Evaluate adding later** (only if repeated procedures outgrow `AGENTS.md`): a shared debugging skill or an ADR/issue-aware code review skill.
+## Current Skills & Open Threads
+1. **Current skills under `skills/`:** `workshop-an-idea`, `interview-me`, `write-prd`, `write-adr`, and `diagnosing-bugs` (see `skills/README.md`).
+2. **Keep project-specific workflows in their respective repos** (e.g., repo-specific worktree + linked PR + review flows belong with those repos, not here).
+3. **Evaluate adding later** (only if repeated procedures outgrow `AGENTS.md`): an ADR/PRD/issue-aware code review skill or an issue-planning skill.
 4. **Open details to decide while iterating:**
    - Whether branch names containing `/` (e.g., `feat/auth`) in `../${project-directory-name}-worktrees/${branch-name}/` should stay nested or flatten `/` to `-`.
-   - How to distribute/sync `AGENTS.md` and `skills/` across machines (symlinks, dotfiles script, `skills.json`, sibling `CLAUDE.md` with `@AGENTS.md`, or plugin manifests).

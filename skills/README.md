@@ -11,13 +11,14 @@ skills/
     └── examples/         # Optional: reference implementations
 ```
 
-Running `../install.sh` symlinks every `<skill-name>/` directory containing a `SKILL.md` into:
-- `~/.agents/skills/<skill-name>` (Antigravity, Codex, OpenCode)
+Running `../install.sh` symlinks `AGENTS.md` (to `${CODEX_HOME:-~/.codex}/AGENTS.md`, `~/.claude/CLAUDE.md`, and `~/.gemini/GEMINI.md`) and every `<skill-name>/` directory containing a `SKILL.md` into:
+- `~/.agents/skills/<skill-name>` (Codex, OpenCode, Antigravity CLI)
 - `~/.claude/skills/<skill-name>` (Claude Code)
+- `~/.gemini/config/skills/<skill-name>` (Antigravity global skills)
 
 ## Available skills
-- `diagnosing-bugs`: Feedback-loop-first diagnosis workflow for hard bugs and performance regressions. Vendored from [mattpocock/skills](https://github.com/mattpocock/skills/tree/bbadaa6/skills/engineering/diagnosing-bugs) by Matt Pocock (MIT License — see [`diagnosing-bugs/LICENSE`](./diagnosing-bugs/LICENSE)).
+- `diagnosing-bugs`: Feedback-loop-first diagnosis workflow for hard, non-obvious bugs and performance regressions. Vendored and lightly adapted from [mattpocock/skills](https://github.com/mattpocock/skills/tree/bbadaa6/skills/engineering/diagnosing-bugs) by Matt Pocock (MIT License — see [`diagnosing-bugs/LICENSE`](./diagnosing-bugs/LICENSE)).
 - `interview-me`: Lightweight, structured intent-clarifying interview in plain conversation; supports truncating detailed threads and routing into `write-prd`, `write-adr`, planning, or inline execution.
-- `workshop-an-idea`: Pressure-test an early-stage idea from an elevator pitch (1–2 clarification rounds, optional capable-model research, pros/cons/competitors/stress-tests, success & failure signals) and route into lightweight issues/milestones or a markdown/Obsidian write-up.
-- `write-adr`: Create, update, or supersede an ADR in `docs/adr/` using Relate-compatible markdown-vault frontmatter.
-- `write-prd`: Create or update a repo-resident PRD in `docs/prd/` using Relate-compatible markdown-vault frontmatter.
+- `workshop-an-idea`: Pressure-test an early-stage idea from an elevator pitch (1–2 clarification rounds, optional capable-model research, pros/cons/competitors/stress-tests, success & failure signals) and route into lightweight issues/milestones or an Obsidian / scratch write-up.
+- `write-adr`: Create, update, or supersede an ADR (defaulting to `docs/adr/` with Relate-compatible markdown-vault frontmatter).
+- `write-prd`: Create or update a repo-resident PRD (defaulting to `docs/prd/` with Relate-compatible markdown-vault frontmatter).

@@ -3,8 +3,9 @@ name: interview-me
 description: >-
   Run a lightweight, structured intent-clarifying interview to build shared
   understanding before planning, writing a PRD/ADR, or implementing. Use when
-  the user asks to be interviewed about an issue, project idea, or technical
-  trade-off, or wants clarifying questions on their goals and intent.
+  the user asks to be interviewed, wants clarifying questions on goals or
+  technical trade-offs, or introduces a substantial/ambiguous feature or issue.
+  Use workshop-an-idea instead when pressure-testing an early-stage pitch.
 ---
 
 # Interview Me
@@ -15,7 +16,7 @@ Clarify user intent, goals, constraints, and material trade-offs through a light
 
 Before asking anything, inspect whatever context is already available:
 - If the user references an issue (e.g., `#32`), fetch it (`gh issue view` or the repo's tracker).
-- If working in an existing repo, briefly read relevant context (README, vault ADRs/PRDs via `relate` if available, or targeted files).
+- If working in an existing repo, briefly read `README.md` and query existing ADR/PRD titles first (`relate` if available, otherwise filename/grep scan), opening only the matching files in full.
 - **Never ask for facts you can read yourself.** Reserve questions strictly for user intent, priorities, constraints, and subjective trade-offs.
 
 ## 2. Conduct a Structured, Non-Exhaustive Interview
@@ -41,7 +42,7 @@ Ask whether this matches their intent and whether they want to revisit any trunc
 Once the user confirms alignment:
 - **If the user already stated the target upfront** (e.g., *"interview me before writing a PRD"*), confirm and proceed directly into that workflow.
 - **Otherwise, ask what to do with the accrued context**, offering concrete options:
-  - **Write a PRD** (`write-prd`) and derive Acceptance Criteria for a linked issue
+  - **Write a PRD** (`write-prd`) — with Acceptance Criteria drafted in-session and added to the linked issue once the PRD merges
   - **Write an ADR** (`write-adr`)
   - **Make a plan** (lightweight plan, or proposed issues and milestones)
   - **Execute directly** (if the task turned out small enough that formal artifacts are overkill)

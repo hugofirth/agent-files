@@ -14,13 +14,13 @@ Create or supersede an Architecture Decision Record in `docs/adr/` using a plain
 ## 1. Check Existing Context First
 
 Before writing a new ADR:
-- Check whether the repository already has its own ADR convention (directory, numbering, frontmatter). If so, follow it. Otherwise, use `docs/adr/`.
-- Search existing ADRs to avoid duplicating or contradicting an existing decision. If `relate` is on `PATH` and `docs/` is a vault, query it via `relate`; otherwise search `docs/adr/` with standard text tools.
-- Pick the next four-digit zero-padded number (`highest existing prefix + 1`, starting at `0001`). Never reuse a number.
+- Check whether the repository already has its own ADR convention (directory, numbering, frontmatter). If so, follow it; the layout in Section 2 applies when no repo convention exists.
+- Search existing ADRs and relevant PRDs to avoid duplicating or contradicting prior decisions or product intent. Query titles/metadata first (`relate` if `docs/` is a vault and `relate` is on `PATH`, otherwise a filename/grep scan), and open only the relevant files in full.
+- When using the default layout, pick the next four-digit zero-padded number (`highest existing prefix + 1`, starting at `0001`). Never reuse a number.
 
-## 2. Filename & Canonical Frontmatter
+## 2. Filename & Canonical Frontmatter (Default Layout)
 
-Write one decision per file at `docs/adr/NNNN-short-kebab-slug.md`.
+When the repository has no existing ADR convention, write one decision per file at `docs/adr/NNNN-short-kebab-slug.md`.
 
 Use the Relate markdown-vault codec's canonical key order so a vault checkpoint never rewrites hand-authored files:
 1. `type: adr` first
@@ -58,7 +58,7 @@ SUPERSEDES:
 - **`name`** (required): Exact filename stem (`NNNN-short-kebab-slug`). Must match the filename.
 - **`status`** (required): `proposed`, `accepted`, `rejected`, `implemented`, or `superseded`. Put qualifiers (e.g., partial supersession) in `status_note`.
 - **`title`** (required): Concise one-line summary of the decision.
-- **`tags`** (recommended): Sorted kebab-case topic labels. Prefer tags already used in `docs/adr/` to avoid near-duplicates.
+- **`tags`** (recommended): Sorted kebab-case topic labels. Prefer tags already used in `docs/` to avoid near-duplicates.
 - **`area`, `date`, `deciders`, `issue`, `status_note`** (optional): Include only when relevant; if the repo defines an `area` vocabulary, use it.
 - **`REFERENCES` / `SUPERSEDES`** (optional): Quoted full-form wikilinks (`"[[adr/NNNN-slug]]"`, or `"[[prd/NNNN-slug]]"` when tied to a PRD), sorted and unique. Include only when non-empty.
 - **No duplicated metadata**: Keep status, date, deciders, issue link, and edges in frontmatter only — never repeat them in the body.
@@ -77,7 +77,7 @@ Use this section order:
 - Mirror every cited vault doc in frontmatter under `REFERENCES:` (or `SUPERSEDES:` if replacing an ADR) as `"[[adr/NNNN-slug]]"` or `"[[prd/NNNN-slug]]"`.
 
 ### Writing Guidance
-- Focus on the *why*, architectural trade-offs, and tactical shape.
+- Focus on the *why*, architectural trade-offs, and tactical shape. Put product intent, user stories, and core requirements in a PRD (`write-prd`), not here.
 - Lightweight rollout/implementation notes are welcome; keep out full code dumps, config dumps, and line-by-line file inventories (put formal interfaces in executable schemas/tests).
 - An ADR may be reviewed in its own PR before implementation or evolve alongside the feature PR.
 
@@ -86,12 +86,12 @@ Use this section order:
 - **Status transitions**: Update `status:` cleanly as work progresses (`proposed` → `accepted` or `rejected`; `accepted` → `implemented` upon merge). Status-only transitions do not count as rewriting an accepted ADR.
 - **Superseding**: Do not rewrite the decision prose of an accepted/implemented ADR. When a decision changes:
   1. Create a new ADR listing the replaced file under `SUPERSEDES:`.
-  2. In the old ADR, update `status: superseded` (and `status_note` if partial) and append a brief `## Later references` section linking to `[ADR-NNNN](./NNNN-slug.md)`.
+  2. In the old ADR, update `status: superseded` (and `status_note` if partial), add `"[[adr/NNNN-slug]]"` to `REFERENCES:`, and append a brief `## Later references` section linking to `[ADR-NNNN](./NNNN-slug.md)`.
 
 ## 5. Verification
 
-Before finishing, verify:
+Before finishing, verify (applying the vault rules below when using the default layout):
 - Filename stem matches frontmatter `name:` exactly.
 - Frontmatter keys follow canonical order (`type` → sorted properties → sorted relationships) and YAML parses cleanly.
-- Every `[ADR-NNNN](./NNNN-slug.md)` mention in the body has a matching `"[[adr/NNNN-slug]]"` entry in `REFERENCES:` or `SUPERSEDES:`.
+- Every `[ADR-NNNN](./NNNN-slug.md)` and `[PRD-NNNN](../prd/NNNN-slug.md)` mention in the body has a matching `"[[adr/NNNN-slug]]"` or `"[[prd/NNNN-slug]]"` entry in `REFERENCES:` or `SUPERSEDES:`.
 - No duplicate `NNNN` prefix exists in `docs/adr/`.
