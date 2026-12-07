@@ -28,7 +28,7 @@ Build a personal, harness-agnostic repository (`hugofirth/agent-files`) holding:
 - **PRDs & ADRs (Relate-compatible defaults):** Respects an existing repo's PRD/ADR conventions before defaulting to numbered markdown-vault files in `docs/prd/0001-short-title.md` (`write-prd`) and `docs/adr/0001-short-title.md` (`write-adr`). Uses per-session `/tmp` vault copies for safe read-only `relate` queries and title-first discovery.
 - **Issues & Milestones:** Acceptance Criteria are derived and added to tracking issues once a PRD merges (can be drafted in-session earlier); larger planning drafts proposed issues, dependencies, and Milestones for per-item or single-reply batch approval before touching the tracker.
 - **Testing:** Refined TDD to require observing a test fail *for the expected reason*, replaced "lightly fuzz" with boundary cases and varied/invalid inputs, and scoped unit tests to non-trivial logic.
-- **Worktrees & Delegation:** Preserved the exact worktree convention (`../${project-directory-name}-worktrees/${branch-name}/`). Added explicit subagent ownership + verification targets and harness-support guards for delegation and model/effort selection.
+- **Worktrees & Delegation:** Places git worktrees inside a gitignored `.worktrees/${branch-name}/` directory within the project root (to avoid permission prompts in AutoMode from paths outside the workspace). Added explicit subagent ownership + verification targets and harness-support guards for delegation and model/effort selection.
 - **Docs, Reviews & PRs:** Added official-docs fallback when Context7 isn't available; anchored reviews to issue acceptance criteria, PRDs, and ADRs with concrete defects/divergences; allowed verification details in terse PRs only when they affect what the reviewer should inspect.
 
 ## Current Skills & Open Threads
@@ -36,4 +36,4 @@ Build a personal, harness-agnostic repository (`hugofirth/agent-files`) holding:
 2. **Keep project-specific workflows in their respective repos** (e.g., repo-specific worktree + linked PR + review flows belong with those repos, not here).
 3. **Evaluate adding later** (only if repeated procedures outgrow `AGENTS.md`): an ADR/PRD/issue-aware code review skill or an issue-planning skill.
 4. **Open details to decide while iterating:**
-   - Whether branch names containing `/` (e.g., `feat/auth`) in `../${project-directory-name}-worktrees/${branch-name}/` should stay nested or flatten `/` to `-`.
+   - Whether branch names containing `/` (e.g., `feat/auth`) in `.worktrees/${branch-name}/` should stay nested or flatten `/` to `-`.
