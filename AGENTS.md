@@ -18,7 +18,7 @@
 
 ## Implementation
 - Batch clarifying questions at the start of an implementation round rather than interrupting repeatedly.
-- When asked to use a git worktree, place it at `.worktrees/${branch-name}/` inside the project root, and ensure `.worktrees/` is gitignored.
+- When asked to use a git worktree, place it at `../${project-directory-name}-worktrees/${branch-name}/`. After creating a worktree, remind me to open a new session in that worktree if I want to avoid permission prompts. Once the scope of a worktree appears finished (e.g., a PR has been merged closing the associated issue), prompt me to ask whether I want the worktree cleaned up.
 - When the harness supports it and delegation is allowed, delegate large, well-bounded, self-contained tasks to subagents with fresh context to avoid polluting the main session. Give each subagent clear ownership and an explicit verification target.
 - Where model or effort selection is available, choose a faster/cheaper model or lower effort for straightforward, narrowly specified subtasks (e.g., checking a build log for a failure reason or implementing a single well-defined method).
 
