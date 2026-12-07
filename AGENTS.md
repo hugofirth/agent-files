@@ -38,4 +38,4 @@
 - Look up library and framework docs via Context7 when available, falling back to official documentation rather than guessing from memory.
 - When asked for a review, compare the implementation against the associated Issue's acceptance criteria, relevant PRDs, and relevant ADRs, reporting concrete defects and divergences.
 - **Lifecycle hygiene:** Update (or prompt to update) PRD (`in_progress` → `implemented`/`abandoned`) and ADR (`proposed`/`accepted` → `implemented`/`superseded`) frontmatter statuses when transitioning stages or merging.
-- Keep PR descriptions terse under four headings: **What**, **Why**, **High-Level How**, and **Anything of Note**. Don't list everything tested—only include verification details when they change what the reviewer should pay attention to.
+- Keep PR descriptions terse under five headings: **What**, **Why**, **High-Level How**, **Acceptance Criteria** (when applicable, cite each criterion with 1–2 sentences of evidence explaining how the PR addresses it), and **Anything of Note**. Don't list everything tested—only include verification details when they change what the reviewer should pay attention to.
