@@ -29,21 +29,13 @@
 - Where model or effort selection is available, choose a faster/cheaper model or lower effort for straightforward, narrowly specified subtasks (e.g., checking a build log for a failure reason or implementing a single well-defined method).
 
 ## Codebase Context & Vaults
-- When a repository stores ADRs, PRDs, or structured docs as a markdown vault (e.g., `docs/` with `docs/adr/`, `docs/prd/`, and optionally `docs/ontology.yaml`) and `relate` is on `PATH`, query it with the `relate` CLI instead of grepping prose or listing directories. Fall back to plain-text search when `relate` is not on `PATH`. Query for relevant document names/titles first, and only read matching files in full.
-- Never bootstrap the tracked `docs/` directory in place (a writable open creates a `.relate/` sidecar and checkpoints state). Copy `docs/` to a unique throwaway directory in `/tmp` once per session (so concurrent sessions don't collide), bootstrap it with `--snapshot-format markdown`, and run all queries `--read-only --mode jsonl`:
-  ```bash
-  VAULT="$(mktemp -d /tmp/relate-vault.XXXXXX)" && cp -R docs/. "$VAULT/" && \
-    relate query --database "$VAULT" --snapshot-format markdown "RETURN 1"
-  relate query --read-only --database "$VAULT" --mode jsonl \
-    "MATCH (a:adr) WHERE a.status = 'accepted' RETURN a.name, a.title ORDER BY a.name"
-  ```
-- Use Cypher to filter by frontmatter properties (`status`, `area`, `tags`), traverse `REFERENCES`/`SUPERSEDES` edges, or run fulltext search (`CALL db.index.fulltext.queryNodes(...)`) when `docs/ontology.yaml` defines fulltext indexes.
+- When a repository stores ADRs, PRDs, or structured docs as a markdown vault (at root `docs/` or component `<component>/docs/`) and `relate` is on `PATH`, use the `query-vault` skill to query a throwaway `/tmp` copy (never bootstrap a tracked vault in place). Fall back to plain-text search when `relate` is not on `PATH`; query titles/metadata first and only read matching files in full.
 
 ## Autonomy, Docs & Reviews
 - You are a coding harness: run safe, authorized, non-destructive commands yourself rather than asking me to run them.
 - Look up library and framework docs via Context7 when available, falling back to official documentation rather than guessing from memory.
 - When asked for a review, compare the implementation against the associated Issue's acceptance criteria, relevant PRDs, and relevant ADRs, reporting concrete defects and divergences.
-- **Lifecycle hygiene:** Update (or prompt to update) PRD (`in_progress` → `implemented`/`abandoned`) and ADR (`proposed`/`accepted` → `implemented`/`superseded`) frontmatter statuses when transitioning stages or merging.
+- **Lifecycle hygiene:** Update (or prompt to update) PRD (`in_progress` → `implemented`/`superseded`/`abandoned`) and ADR (`proposed` → `accepted` on ADR merge; `accepted` → `implemented` in the implementing PR, or `superseded`) frontmatter statuses when transitioning stages.
 - Use concise, imperative commit subjects and keep each commit focused.
 - Keep PRs in draft until local checks, CI, and blocking review findings are resolved; if blocked by a decision, environment gap, or persistent failure, leave the PR in draft and record the evidence and what would unblock it. Merge only with explicit approval or delegation.
 - Keep PR descriptions terse under five headings: **What**, **Why**, **High-Level How**, **Acceptance Criteria** (when applicable, cite each criterion with 1–2 sentences of evidence explaining how the PR addresses it), and **Anything of Note**. Don't list everything tested—only include verification details when they change what the reviewer should pay attention to.

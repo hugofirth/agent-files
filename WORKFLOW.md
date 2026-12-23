@@ -73,17 +73,12 @@ flowchart TD
     refine --> work_ms
 ```
 
-## Guidance
+## Workflow Notes
 
-- **Don't be a slave to process:** If a technical decision turns out to be based on a faulty assumption or conflicts with another decision, produce a new ADR or supersede the existing one. Likewise, if a PRD's requirements are unclear or conflict with an ADR or another PRD, surface it at any stage with a PR proposing the update.
-- **Guard against MVP scope creep:** Be skeptical of expanding active PRDs. If something isn't needed for MVP, create a tentative issue and link it to a `post-MVP` milestone instead.
-- **Right-size artifacts:** Not every issue needs both a PRD and an ADR—some need only one, and well-defined mechanical work needs neither.
-- **Single-issue vs. milestone execution:**
-  - When asked to work a single issue (by name, number, or "next" inferred from context), use [`work-on-issue`](skills/work-on-issue/SKILL.md).
-  - When asked to work a milestone, use [`work-on-milestone`](skills/work-on-milestone/SKILL.md) to plan parallelizable waves and delegate each issue to a sub-agent running `work-on-issue`.
-- **One milestone at a time:** Be suspicious of working multiple milestones in parallel. Define each milestone by what we can *show* at the end and focus on converging one milestone before starting the next.
-- **Show, don't tell:** Make progress tangible. Prefer actual demos (a command to run, or a launched local web UI); when working on something without traditional UX, accompany PRs with concrete examples and diagrams (Mermaid or Excalidraw). Don't hesitate to ask for or propose a diagram.
-- **Avoid infinite upfront questions:** Move forward with partial context when reasonable and file a follow-up clarification issue that must be resolved before the milestone wraps up.
+Standing rules (revisiting stale PRDs/ADRs, `post-MVP` scope-creep guardrails, right-sizing artifacts/questions, single-milestone focus, and *show, don't tell*) live in [`AGENTS.md`](AGENTS.md). Workflow-specific conventions:
+
+- **Demo design home:** Record the agreed **Demo design** in the **milestone description** (or the issue body for standalone single-issue work) during `Workshop milestone` so it stays inside the four-artifact model.
+- **Milestone integration branch:** `work-on-milestone` converges parallel waves on a milestone integration branch (`milestone/<slug>`), with the orchestrator running independent reviews and opening the final milestone PR (`Closes #...`) against the default branch.
 - **Production-ready audit (Full loop):** Cover **security**, **performance**, **fitness (vs. MVP)**, and **documentation**. Fix small items inline; otherwise file issues—attaching urgent items to the current milestone and deferring non-urgent hardening to an `MVP Complete` milestone.
 
 ## Skill Mapping
@@ -95,4 +90,6 @@ flowchart TD
 | Workshop milestone | [`interview-me`](skills/interview-me/SKILL.md), [`write-prd`](skills/write-prd/SKILL.md), [`write-adr`](skills/write-adr/SKILL.md) |
 | Work on an issue | [`work-on-issue`](skills/work-on-issue/SKILL.md) |
 | Work on a milestone | [`work-on-milestone`](skills/work-on-milestone/SKILL.md) |
+| Production ready audit | Default model + checklist above (candidate for a dedicated skill once battle-tested) |
 | Tricky bugs / regressions | [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) |
+| Querying markdown vaults | [`query-vault`](skills/query-vault/SKILL.md) |

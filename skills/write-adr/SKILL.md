@@ -14,9 +14,9 @@ Create or supersede an Architecture Decision Record in `docs/adr/` using a plain
 ## 1. Check Existing Context First
 
 Before writing a new ADR:
-- Check whether the repository already has its own ADR convention (directory, numbering, frontmatter). If so, follow it; the layout in Section 2 applies when no repo convention exists.
-- Search existing ADRs and relevant PRDs to avoid duplicating or contradicting prior decisions or product intent. Query titles/metadata first (`relate` if `docs/` is a vault and `relate` is on `PATH`, otherwise a filename/grep scan), and open only the relevant files in full.
-- When using the default layout, pick the next four-digit zero-padded number (`highest existing prefix + 1`, starting at `0001`). Never reuse a number.
+- Check whether the repository (or the target component in a monorepo, e.g., `<component>/docs/adr/`) already has its own ADR convention (directory, numbering, frontmatter). If so, follow it; the layout in Section 2 applies when no repo/component convention exists.
+- Search existing ADRs and relevant PRDs in the target vault to avoid duplicating or contradicting prior decisions or product intent. Query titles/metadata first (`query-vault` if `relate` is on `PATH`, otherwise a filename/grep scan), and open only the relevant files in full.
+- When using the default layout, pick the next four-digit zero-padded number in the target `docs/adr/` directory (`highest existing prefix + 1`, starting at `0001`). Never reuse a number; when working in parallel waves, confirm the assigned number with the orchestrator to avoid collisions.
 
 ## 2. Filename & Canonical Frontmatter (Default Layout)
 
@@ -83,7 +83,7 @@ Use this section order:
 
 ## 4. Lifecycle Transitions & Superseding
 
-- **Status transitions**: Update `status:` cleanly as work progresses (`proposed` → `accepted` or `rejected`; `accepted` → `implemented` upon merge). Status-only transitions do not count as rewriting an accepted ADR.
+- **Status transitions**: Update `status:` cleanly as work progresses (`proposed` → `accepted` or `rejected` when a standalone ADR PR merges; `accepted` → `implemented` in the **implementing PR**). Status-only transitions do not count as rewriting an accepted ADR.
 - **Superseding**: Do not rewrite the decision prose of an accepted/implemented ADR. When a decision changes:
   1. Create a new ADR listing the replaced file under `SUPERSEDES:`.
   2. In the old ADR, update `status: superseded` (and `status_note` if partial), add `"[[adr/NNNN-slug]]"` to `REFERENCES:`, and append a brief `## Later references` section linking to `[ADR-NNNN](./NNNN-slug.md)`.

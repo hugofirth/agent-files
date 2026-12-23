@@ -18,9 +18,8 @@ Any pre-existing files or symlinks replaced during install are backed up into th
 
 - [`AGENTS.md`](AGENTS.md) — Shared everyday guidelines (planning, four-artifact docs model, testing, worktrees, reviews, and PR conventions).
 - [`WORKFLOW.md`](WORKFLOW.md) — Full and lightweight software-factory workflow diagrams and guidance.
-- [`skills/`](skills/README.md) — Active skills (`workshop-an-idea`, `interview-me`, `write-prd`, `write-adr`, `work-on-issue`, `work-on-milestone`, `diagnosing-bugs`).
+- [`skills/`](skills/README.md) — Active skills (`workshop-an-idea`, `interview-me`, `write-prd`, `write-adr`, `work-on-issue`, `work-on-milestone`, `diagnosing-bugs`, `query-vault`).
 - [`inactive-skills/`](inactive-skills/) — Archived skills skipped by `install.sh`.
-- [`CONTEXT.md`](CONTEXT.md) — Design decisions and cross-harness notes.
 
 ## License
 

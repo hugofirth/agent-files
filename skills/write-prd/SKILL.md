@@ -14,9 +14,9 @@ Create or update a Product Requirements Document in `docs/prd/` using a plain-ma
 ## 1. Check Existing Context First
 
 Before writing a new PRD:
-- Check whether the repository already has its own PRD convention (directory, numbering, frontmatter). If so, follow it; the layout in Section 2 applies when no repo convention exists.
-- Search existing PRDs and ADRs to avoid duplicating or contradicting prior product intent. Query titles/metadata first (`relate` if `docs/` is a vault and `relate` is on `PATH`, otherwise a filename/grep scan), and open only the relevant files in full.
-- When using the default layout, pick the next four-digit zero-padded number (`highest existing prefix + 1`, starting at `0001`). Never reuse a number.
+- Check whether the repository (or the target component in a monorepo, e.g., `<component>/docs/prd/`) already has its own PRD convention (directory, numbering, frontmatter). If so, follow it; the layout in Section 2 applies when no repo/component convention exists.
+- Search existing PRDs and ADRs in the target vault to avoid duplicating or contradicting prior product intent. Query titles/metadata first (`query-vault` if `relate` is on `PATH`, otherwise a filename/grep scan), and open only the relevant files in full.
+- When using the default layout, pick the next four-digit zero-padded number in the target `docs/prd/` directory (`highest existing prefix + 1`, starting at `0001`). Never reuse a number; when working in parallel waves, confirm the assigned number with the orchestrator to avoid collisions.
 
 ## 2. Filename & Canonical Frontmatter (Default Layout)
 
@@ -50,7 +50,7 @@ REFERENCES:
 ### Field Rules
 - **`type`** (required): Always `prd`.
 - **`name`** (required): Exact filename stem (`NNNN-short-kebab-slug`). Must match the filename.
-- **`status`** (required): `in_progress`, `abandoned`, or `implemented`.
+- **`status`** (required): `in_progress`, `implemented`, `superseded`, or `abandoned`.
 - **`title`** (required): Concise one-line summary of the capability or goal.
 - **`issue`** (recommended): Link or ID of the tracking Issue (e.g., `"#123"` or `"PROJ-42"`).
 - **`tags`** (recommended): Sorted kebab-case topic labels. Prefer tags already used in `docs/`.
@@ -76,8 +76,8 @@ Use this section order:
 
 - Start new PRDs with `status: in_progress`.
 - You may draft concrete **Acceptance Criteria** from the Core Requirements in-session while iterating, but wait until the PRD is **merged** before updating the linked tracking Issue (and confirm before mutating remote issues if doing a batch).
-- When implementation merges, update `status: implemented`. If the initiative is dropped, set `status: abandoned`.
-- If a newer PRD replaces an earlier one, list the replaced file under `SUPERSEDES:` in the new PRD; in the old PRD, set `status: abandoned`, add `"[[prd/NNNN-slug]]"` to `REFERENCES:`, and append a brief `## Later references` section linking `[PRD-NNNN](./NNNN-slug.md)`.
+- When implementation merges, update `status: implemented`. If an unbuilt initiative is dropped, set `status: abandoned`.
+- If a newer PRD replaces an earlier one (whether shipped or in progress), list the replaced file under `SUPERSEDES:` in the new PRD; in the old PRD, set `status: superseded`, add `"[[prd/NNNN-slug]]"` to `REFERENCES:`, and append a brief `## Later references` section linking `[PRD-NNNN](./NNNN-slug.md)`.
 
 ## 5. Verification
 
