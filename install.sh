@@ -3,6 +3,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 TIMESTAMP="$(date +%Y%m%d%H%M%S)"
+BACKUP_ROOT="$REPO_DIR/.install-backups/$TIMESTAMP"
 CODEX_DIR="${CODEX_HOME:-$HOME/.codex}"
 
 SKILL_TARGETS=(
@@ -12,7 +13,13 @@ SKILL_TARGETS=(
 )
 
 unique_backup_path() {
-  local base="${1}.bak.${TIMESTAMP}"
+  local dst="$1"
+  local rel="${dst#"$HOME"/}"
+  if [ "$rel" = "$dst" ]; then
+    rel="${dst#/}"
+  fi
+
+  local base="$BACKUP_ROOT/$rel"
   local candidate="$base"
   local counter=1
 
@@ -21,6 +28,7 @@ unique_backup_path() {
     counter=$((counter + 1))
   done
 
+  mkdir -p "$(dirname "$candidate")"
   printf '%s\n' "$candidate"
 }
 
