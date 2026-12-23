@@ -32,8 +32,8 @@ Build a personal, harness-agnostic repository (`hugofirth/agent-files`) holding:
 - **Docs, Reviews & PRs:** Added official-docs fallback when Context7 isn't available; anchored reviews to issue acceptance criteria, PRDs, and ADRs with concrete defects/divergences; terse PRs include an **Acceptance Criteria** section (1–2 sentences of evidence per criterion, when applicable) and only include verification details when they affect what the reviewer should inspect.
 
 ## Current Skills & Open Threads
-1. **Current skills under `skills/`:** `workshop-an-idea`, `interview-me`, `write-prd`, `write-adr`, and `diagnosing-bugs` (see `skills/README.md`).
-2. **Keep project-specific workflows in their respective repos** (e.g., repo-specific worktree + linked PR + review flows belong with those repos, not here).
+1. **Current skills under `skills/`:** `workshop-an-idea`, `interview-me`, `write-prd`, `write-adr`, `diagnosing-bugs`, `work-on-issue`, and `work-on-milestone` (see `skills/README.md` and `WORKFLOW.md`).
+2. **Keep repo-specific verification and tooling in each repo's `AGENTS.md`** (`work-on-issue` owns the generic worktree → draft PR → independent review → CI lifecycle and defers to repo docs for build/test/smoke commands).
 3. **Evaluate adding later** (only if repeated procedures outgrow `AGENTS.md`): an ADR/PRD/issue-aware code review skill or an issue-planning skill.
 4. **Open details to decide while iterating:**
    - Whether branch names containing `/` (e.g., `feat/auth`) in `../${project-directory-name}-worktrees/${branch-name}/` should stay nested or flatten `/` to `-`.

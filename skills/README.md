@@ -19,6 +19,8 @@ Running `../install.sh` symlinks `AGENTS.md` (to `${CODEX_HOME:-~/.codex}/AGENTS
 ## Available skills
 - `diagnosing-bugs`: Feedback-loop-first diagnosis workflow for hard, non-obvious bugs and performance regressions. Vendored and lightly adapted from [mattpocock/skills](https://github.com/mattpocock/skills/tree/bbadaa6/skills/engineering/diagnosing-bugs) by Matt Pocock (MIT License — see [`diagnosing-bugs/LICENSE`](./diagnosing-bugs/LICENSE)).
 - `interview-me`: Lightweight, structured intent-clarifying interview in plain conversation; supports truncating detailed threads and routing into `write-prd`, `write-adr`, planning, or inline execution.
+- `work-on-issue`: Take an assigned issue with agreed behavior from a fresh git worktree through implementation, criterion-level verification, independent review, CI, and a review-ready pull request.
+- `work-on-milestone`: Orchestrate a single milestone across dependency waves of `work-on-issue` sub-agents, integrate PRs, and deliver a runnable milestone demo.
 - `workshop-an-idea`: Pressure-test an early-stage idea from an elevator pitch (1–2 clarification rounds, optional capable-model research, pros/cons/competitors/stress-tests, success & failure signals) and route into lightweight issues/milestones or an Obsidian / scratch write-up.
 - `write-adr`: Create, update, or supersede an ADR (defaulting to `docs/adr/` with Relate-compatible markdown-vault frontmatter).
 - `write-prd`: Create or update a repo-resident PRD (defaulting to `docs/prd/` with Relate-compatible markdown-vault frontmatter).
